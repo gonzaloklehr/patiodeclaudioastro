@@ -1,0 +1,300 @@
+---
+// Header de navegación responsive sin desplazar el contenido
+// Usa un checkbox para alternar el menú (sin JS). Mobile-first.
+const links: { href: string; label: string; isCta?: boolean }[] = [
+  { href: "#galeria", label: "Galería" },
+  { href: "#servicios", label: "Servicios" },
+  { href: "#ubicacion", label: "Ubicación" },
+  { href: "#contacto", label: "Contacto" },
+  { href: "https://wa.me/5490000000000", label: "Reservar", isCta: true },
+];
+---
+
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="/" aria-label="Inicio">El Patio de Alguien</a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+    <label for="nav-toggle" class="hamburger" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="nav" aria-label="Menú principal">
+      <ul>
+        {links.map((l) => (
+          <li>
+            <a class={l.isCta ? "cta" : undefined} href={l.href}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+      <label for="nav-toggle" class="backdrop"></label>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { 
+    position: sticky;
+    top: 0;
+    z-index: 1000; 
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    box-shadow: 0 1px 3px rgba(0,0,0,.1);
+  }
+  
+  .bar { 
+    position: relative;
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 1rem; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    min-height: 60px;
+  }
+  
+  .logo { 
+    font-weight: 700; 
+    font-size: 1.25rem;
+    text-decoration: none; 
+    color: #1e293b; 
+    letter-spacing: -0.025em;
+    z-index: 1001;
+  }
+  
+  .nav-toggle { 
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hamburger { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 4px; 
+    cursor: pointer; 
+    padding: 8px; 
+    border-radius: 6px; 
+    z-index: 1001;
+    transition: background-color 0.2s ease;
+  }
+  
+  .hamburger:hover { 
+    background: rgba(15,23,42,.06); 
+  }
+  
+  .hamburger span { 
+    display: block; 
+    width: 24px; 
+    height: 2px; 
+    background: #1e293b; 
+    transition: all 0.3s ease; 
+    border-radius: 1px;
+  }
+
+  /* Animación del hamburger */
+  .nav-toggle:checked + .hamburger span:nth-child(1) { 
+    transform: translateY(6px) rotate(45deg); 
+  }
+  .nav-toggle:checked + .hamburger span:nth-child(2) { 
+    opacity: 0; 
+    transform: translateX(-10px);
+  }
+  .nav-toggle:checked + .hamburger span:nth-child(3) { 
+    transform: translateY(-6px) rotate(-45deg); 
+  }
+
+  /* Menú móvil */
+  .nav { 
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+  }
+  
+  .nav ul { 
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(280px, 75vw);
+    height: 100%;
+    margin: 0;
+    padding: 80px 0 20px;
+    list-style: none; 
+    background: white;
+    display: flex; 
+    flex-direction: column; 
+    gap: 4px;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .nav li {
+    margin: 0;
+  }
+  
+  .nav a { 
+    display: block; 
+    padding: 12px 20px; 
+    color: #1e293b; 
+    text-decoration: none; 
+    font-weight: 500;
+    font-size: 16px;
+    transition: background-color 0.2s ease;
+  }
+  
+  .nav a:hover { 
+    background: rgba(15,23,42,.04); 
+  }
+  
+  .nav a.cta { 
+    margin: 8px 20px;
+    background: #059669; 
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .nav a.cta:hover { 
+    background: #047857; 
+  }
+  
+  .backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  /* Mostrar menú cuando está activo */
+  .nav-toggle:checked ~ .nav {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .nav-toggle:checked ~ .nav ul {
+    transform: translateX(0);
+  }
+
+  /* Desktop */
+  @media (min-width: 768px) {
+    .hamburger { 
+      display: none; 
+    }
+    
+    .nav { 
+      position: static;
+      width: auto;
+      height: auto;
+      background: transparent;
+      opacity: 1;
+      visibility: visible;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    
+    .backdrop { 
+      display: none; 
+    }
+    
+    .nav ul { 
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+      transform: none;
+    }
+    
+    .nav a { 
+      padding: 0.5rem 0; 
+      color: #6b7280;
+      font-size: 15px;
+      position: relative;
+    }
+    
+    .nav a:hover { 
+      background: none; 
+      color: #7c3aed;
+    }
+    
+    .nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #7c3aed;
+      transition: width 0.2s ease;
+    }
+    
+    .nav a:hover::after {
+      width: 100%;
+    }
+    
+    .nav a.cta {
+      margin: 0;
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+    }
+    
+    .nav a.cta:hover { 
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+    }
+  }
+
+  /* Responsive para pantallas muy pequeñas */
+  @media (max-width: 380px) {
+    .bar {
+      padding: 0.75rem;
+    }
+    
+    .logo {
+      font-size: 1.1rem;
+    }
+    
+    .nav ul {
+      width: min(260px, 85vw);
+    }
+  }
+
+  /* Accesibilidad */
+  .hamburger:focus-visible, 
+  .nav a:focus-visible, 
+  .logo:focus-visible { 
+    outline: 2px solid #3b82f6; 
+    outline-offset: 2px; 
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .hamburger span,
+    .nav,
+    .nav ul {
+      transition: none;
+    }
+  }
+</style>

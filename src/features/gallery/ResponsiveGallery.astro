@@ -1,0 +1,329 @@
+---
+const images = [
+  { src: '/IMG-20250827-WA0020.webp', alt: 'Evento 1' },
+  { src: '/IMG-20250827-WA0021.webp', alt: 'Evento 2' },
+  { src: '/IMG-20250827-WA0014.webp', alt: 'Evento 3' },
+  { src: '/IMG-20250827-WA0023.webp', alt: 'Evento 4' },
+  { src: '/IMG-20250827-WA0026.webp', alt: 'Evento 5' },
+  { src: '/IMG-20250827-WA0027.webp', alt: 'Evento 6' },
+  { src: '/Quincho-con-Bancos.webp', alt: 'Quincho con bancos' },
+  { src: '/beautiful-pool-party-venue-with-inflatables-and-ou.webp', alt: 'Patio con pileta' },
+];
+---
+
+<section id="galeria" class="gallery-section">
+  <div class="container">
+    <h2>Nuestra Galería</h2>
+    <p class="intro">Descubre nuestros espacios y eventos anteriores</p>
+    
+    <div class="carousel-container">
+      <div class="carousel" id="carousel">
+        {images.map((img, i) => (
+          <figure class="slide">
+            <img
+              src={img.src}
+              alt={img.alt}
+              loading={i < 2 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+            <figcaption>{img.alt}</figcaption>
+          </figure>
+        ))}
+      </div>
+      
+      <button class="nav-btn prev" aria-label="Imagen anterior">‹</button>
+      <button class="nav-btn next" aria-label="Imagen siguiente">›</button>
+      
+      <div class="indicators">
+        {images.map((_, i) => (
+          <button class="indicator" data-slide={i} aria-label={`Ir a imagen ${i + 1}`}></button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery-section { 
+    padding: 3rem 0; 
+    background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+  }
+  
+  .container {
+    max-width: 1200px; 
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  h2 { 
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 1rem; 
+    color: #1e293b; 
+  }
+  
+  .intro {
+    text-align: center;
+    font-size: 1.125rem;
+    color: #475569;
+    margin: 0 0 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .carousel-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    background: white;
+  }
+  
+  .carousel {
+    display: flex;
+    transition: transform 0.3s ease;
+    width: 100%;
+  }
+  
+  .slide {
+    flex: 0 0 100%;
+    margin: 0;
+    position: relative;
+    background: white;
+  }
+  
+  .slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+  
+  .slide figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    color: white;
+    padding: 2rem 1.5rem 1.5rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    border-radius: 0 0 20px 20px;
+  }
+  
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    color: #1e293b;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .nav-btn:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+  }
+  
+  .nav-btn.prev {
+    left: 1rem;
+  }
+  
+  .nav-btn.next {
+    right: 1rem;
+  }
+  
+  .indicators {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+    z-index: 10;
+  }
+  
+  .indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .indicator.active {
+    background: #059669;
+    transform: scale(1.2);
+  }
+  
+  .indicator:hover {
+    background: rgba(255, 255, 255, 0.8);
+  }
+  
+  @media (min-width: 768px) {
+    .container {
+      padding: 0 2rem;
+    }
+    
+    .slide img {
+      height: 500px;
+    }
+    
+    .nav-btn {
+      width: 60px;
+      height: 60px;
+      font-size: 1.75rem;
+    }
+    
+    .nav-btn.prev {
+      left: 2rem;
+    }
+    
+    .nav-btn.next {
+      right: 2rem;
+    }
+  }
+  
+  @media (max-width: 380px) {
+    .container {
+      padding: 0 0.75rem;
+    }
+    
+    h2 {
+      font-size: 2rem;
+    }
+    
+    .slide img {
+      height: 250px;
+    }
+    
+    .slide figcaption {
+      font-size: 1rem;
+      padding: 1.5rem 1rem 1rem;
+    }
+    
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      font-size: 1.25rem;
+    }
+    
+    .nav-btn.prev {
+      left: 0.5rem;
+    }
+    
+    .nav-btn.next {
+      right: 0.5rem;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .carousel {
+      transition: none;
+    }
+    
+    .nav-btn {
+      transition: none;
+    }
+    
+    .indicator {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Simple carousel functionality
+  const carousel = document.getElementById('carousel');
+  const slides = carousel.querySelectorAll('.slide');
+  const prevBtn = document.querySelector('.nav-btn.prev');
+  const nextBtn = document.querySelector('.nav-btn.next');
+  const indicators = document.querySelectorAll('.indicator');
+  
+  let currentSlide = 0;
+  const totalSlides = slides.length;
+  
+  function updateCarousel() {
+    carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+    
+    // Update indicators
+    indicators.forEach((indicator, index) => {
+      indicator.classList.toggle('active', index === currentSlide);
+    });
+  }
+  
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateCarousel();
+  }
+  
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    updateCarousel();
+  }
+  
+  function goToSlide(index) {
+    currentSlide = index;
+    updateCarousel();
+  }
+  
+  // Event listeners
+  nextBtn.addEventListener('click', nextSlide);
+  prevBtn.addEventListener('click', prevSlide);
+  
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => goToSlide(index));
+  });
+  
+  // Auto-advance every 5 seconds
+  let autoAdvance = setInterval(nextSlide, 5000);
+  
+  // Pause on hover
+  const container = document.querySelector('.carousel-container');
+  container.addEventListener('mouseenter', () => clearInterval(autoAdvance));
+  container.addEventListener('mouseleave', () => {
+    autoAdvance = setInterval(nextSlide, 5000);
+  });
+  
+  // Touch/swipe support for mobile
+  let touchStartX = 0;
+  let touchEndX = 0;
+  
+  container.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    clearInterval(autoAdvance);
+  });
+  
+  container.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+    autoAdvance = setInterval(nextSlide, 5000);
+  });
+  
+  function handleSwipe() {
+    const swipeThreshold = 50;
+    const diff = touchStartX - touchEndX;
+    
+    if (Math.abs(diff) > swipeThreshold) {
+      if (diff > 0) {
+        nextSlide();
+      } else {
+        prevSlide();
+      }
+    }
+  }
+</script>
